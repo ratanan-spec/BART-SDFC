@@ -1,10 +1,10 @@
 cff-version: 1.2.0
-message: "If you use this software, please cite the BART–SDFC article and identify the software version used."
+message: "If you use this software, please cite the software title, author, version, and repository URL."
 title: "BART–SDFC source code"
 authors:
   - family-names: Bunnag
     given-names: Tanattrin
-version: 1.0.0
+version: 1.0.1
 date-released: "2026-12-02"
 license: MIT
 repository-code: "https://github.com/ratanan-spec/BART-SDFC"
@@ -13,15 +13,3 @@ keywords:
   - Bayesian additive regression trees
   - finite-step connectedness
   - agricultural commodity markets
-preferred-citation:
-  type: article
-  authors:
-    - family-names: Bunnag
-      given-names: Tanattrin
-  title: "BART–SDFC: A Finite-Step Framework for State-Conditional Connectedness in Agricultural Commodity Markets"
-  journal: Mathematics
-  year: 2026
-  volume: "14"
-  issue: "23"
-  doi: "10.3390/math14234428"
-  notes: "Mathematics, 14(23), Article 4428; published 2 December 2026."
