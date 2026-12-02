@@ -1,0 +1,6 @@
+# Dependencies for the code-only mathematical tests and toy network smoke tests.
+numpy>=2.0,<3
+pandas>=2.2,<4
+scipy>=1.14,<2
+pytest>=8,<10
+PyYAML>=6,<7
