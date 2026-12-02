@@ -1,19 +1,17 @@
-# BART–SDFC — Source Code Release v1.0.0
-
-**Article:** Bunnag, T. (2026). *BART–SDFC: A Finite-Step Framework for State-Conditional Connectedness in Agricultural Commodity Markets*. **Mathematics, 14**(23), Article 4428. https://doi.org/10.3390/math14234428
+# BART–SDFC — Source Code Release v1.0.1
 
 **Author:** Tanattrin Bunnag  
-**Published:** 2 December 2026  
-**Software version:** 1.0.0  
+**Software version:** 1.0.1  
 **Repository:** https://github.com/ratanan-spec/BART-SDFC  
 **License:** MIT (original source code in this package only)
 
+**Associated research record:** This code repository was prepared alongside Mathematics submission `mathematics-4687968`. This repository does not assert that the manuscript has been accepted or published, and it does not assign a journal DOI. Add the final journal citation only after confirming the article page and DOI in the publisher's official records.
+
 ## Scope
 
-This is a **code-only source release** for the BART–SDFC article. It contains the archived BART fitting/reanalysis source, finite-step network utilities, supporting scripts, mathematical tests, and documentation. The archived BART fitting script is supplied unchanged from the original-model rerun archive; its SHA-256 is recorded in `RELEASE_MANIFEST.json`.
+This is a **code-only source release** for the BART–SDFC research program. It contains the archived BART fitting/reanalysis source, finite-step network utilities, supporting scripts, mathematical tests, and documentation.
 
 The package deliberately excludes:
-
 - raw or processed empirical datasets and benchmark forecast CSVs;
 - fitted BART trees, posterior NetCDF files, posterior draws, serialized checkpoints, and other fitted-model objects;
 - unpublished research experiments, private notebooks, logs, reviewer correspondence, manuscripts, and personal records.
@@ -30,7 +28,7 @@ python -m pytest -q tests
 python -m py_compile reproducibility_code/bart_sdfc_rerun.py scripts/*.py validation/*.py tests/*.py
 ```
 
-Expected test result for this release: **9 passed, 1 skipped**. The skipped test, `tests/test_original_archived_results.py`, requires empirical input and archived result files that are intentionally not included. See `TEST_REPORT.md` for the exact environment and additional smoke tests.
+The recorded package-preparation test result is **9 passed, 1 skipped**. The skipped test requires empirical input and archived result files that are intentionally not included. See `TEST_REPORT.md` for the exact environment and additional smoke tests.
 
 ## Synthetic network-engine smoke test
 
@@ -46,13 +44,13 @@ The `minor_revision_network.py` engine expects **draw-specific finite-step secan
 
 ## Main files
 
-- `reproducibility_code/bart_sdfc_rerun.py` — unchanged original BART fitting/reanalysis script for the five-commodity, first-lag specification. It requires external data and the pinned environment.
+- `reproducibility_code/bart_sdfc_rerun.py` — archived BART fitting/reanalysis script for the five-commodity, first-lag specification. It requires external data and the pinned environment.
 - `scripts/minor_revision_network.py` — draw-level first-lag and two-lag frozen-network calculations.
-- `scripts/linear_benchmarks.py` — linear VAR benchmark utilities; requires the corresponding input data.
+- `scripts/linear_benchmarks.py` — linear VAR benchmark utilities; requires corresponding input data.
 - `scripts/prepare_inputs.py` — optional preparation from locally downloaded World Bank and NOAA source files.
-- `scripts/run_refit_safely.py` — non-destructive refit wrapper; dry-run by default. Full MCMC requires the original input data and substantial compute.
-- `scripts/verify_package.py` — archived empirical-output verifier. It cannot complete from this code-only archive because the empirical data and reference-output files are excluded.
-- `tests/` and `validation/` — mathematical and network-accounting checks included in this release.
+- `scripts/run_refit_safely.py` — non-destructive refit wrapper; dry-run by default.
+- `scripts/verify_package.py` — archived empirical-output verifier; cannot complete from this code-only archive because empirical data and reference-output files are excluded.
+- `tests/` and `validation/` — mathematical and network-accounting checks.
 - `docs/RESULTS_AND_LIMITS.md` — evidence map and interpretation limits.
 
 ## Scientific interpretation
@@ -61,8 +59,8 @@ BART–SDFC constructs **local finite-step predictive connectedness** under a fr
 
 ## Citation
 
-If you use this software, cite the article above and the metadata in `CITATION.cff`.
+For the software, use the metadata in `CITATION.cff`. For any associated journal article, cite only the final publisher record after its title, publication status, and DOI have been independently confirmed.
 
 ## License and third-party software
 
-The source code in this repository is licensed under the MIT License; see `LICENSE`. This license does **not** relicense third-party Python packages, the journal article, or any third-party datasets. Dependencies remain subject to their own licenses. No empirical dataset is distributed here.
+The source code in this repository is licensed under the MIT License; see `LICENSE`. This license does **not** relicense third-party Python packages, any journal article, or third-party datasets. Dependencies remain subject to their own licenses. No empirical dataset is distributed here.
